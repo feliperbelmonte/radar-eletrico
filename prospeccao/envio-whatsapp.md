@@ -105,3 +105,7 @@
   - Sem a pasta do computador, `envio.py`/`triagem.py` rodam direto do clone na nuvem (dados do painel baixados lá) — não precisa do shell do computador.
   - Varredura: na lista lateral, linha com não lidas tem "N mensagem(ns) não lida(s)" como 1ª linha do `innerText` — pule-a antes de pegar o nome (o número da empresa vem na linha seguinte).
   - Resposta "como conseguiu meu número particular?" (Marco Antonio Delattorre Toledo): classifiquei `contatado` com rascunho explicando a origem (cadastro público do CNPJ) e oferecendo parar.
+- 2026-11-30 (agendada 08h55 sem Chrome e sem a pasta conectada; rodada às ~09h50 a pedido do Felipe, tudo na nuvem com clone do GitHub) — 15 enviadas em ~20 min, 1 sem WhatsApp (Mv Reis Advogados, 3º dia: desta vez o aviso "não está no WhatsApp" apareceu por instantes e sumiu — marquei "pulada"). Lições:
+  - De Araujo & Miranda passou dos 4 min sem envio, mas o Felipe enviou o rascunho depois (09:58): a reconferência do histórico no fim (send?phone sem text) pegou e contou nas 15.
+  - O aviso de número sem WhatsApp some sozinho em poucos segundos: o JS que checa `body.innerText` a cada 1 s pega; um `get_page_text` depois já não acha.
+  - Varredura: conversas fixadas (ex.: "DOCS", terça-feira) ficam no topo do `#pane-side` com data antiga — não pare a rolagem na 1ª linha antiga; pare só depois de ~8 linhas antigas.
