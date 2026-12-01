@@ -13,7 +13,7 @@
   - o Felipe perguntou se o Claude pode montar as propostas e enviá-las pela Workana: a tarefa diária continua só de leitura; o envio é feito em conversa, com o Felipe logado e aprovando cada proposta antes do clique em enviar.
   - Na mesma conversa foi feita uma varredura manual: 15 termos, 123 demandas únicas na Workana, ~20 no escopo. Método de leitura atualizado para o JSON `results-initials` (ver Lições da skill).
 
-- 01/12/2026 — O Felipe pediu para procurar também serviços grandes de construtoras e incorporadoras, inclusive multidisciplinares, e projetos BIM (forte demanda), como acréscimo ao foco atual: termos novos (BIM, projetos complementares, compatibilização, construtora, incorporadora) e demanda BIM/multidisciplinar entra inteira, com encaixe "BIM/construtora" e as disciplinas fora da elétrica citadas no resumo.
+- 01/12/2026 — O Felipe pediu para procurar também serviços grandes de construtoras e incorporadoras, inclusive multidisciplinares, e projetos BIM (forte demanda), como acréscimo ao foco atual (PENDENTE: o prompt da tarefa ainda não foi alterado — a alteração foi bloqueada em 01/12 e aguarda o Felipe): termos novos (BIM, projetos complementares, compatibilização, construtora, incorporadora) e demanda BIM/multidisciplinar entra inteira, com encaixe "BIM/construtora" e as disciplinas fora da elétrica citadas no resumo.
 
 ## Passo a passo do que a tarefa faz
 
