@@ -38,6 +38,13 @@ ufs = ["PR", "SC", "SP"]
 exigir_simples = false
 anos_minimos_atividade = 2
 
+# Construtoras/incorporadoras: o foco são obras maiores, então de pequeno porte para cima e sem exigir Simples
+# (as maiores saem do Simples); 3+ anos de mercado.
+[filtro_trilha.construtora]
+portes = ["03", "05"]
+exigir_simples = false
+anos_minimos_atividade = 3
+
 # ---------------------------------------------------------------------------
 # Segmentos: quem costuma precisar de projeto elétrico. A ordem é a prioridade
 # dentro de cada UF. "atividade" entra na mensagem ("trabalha com {atividade}").
@@ -63,8 +70,18 @@ rotulo = "Arquitetura"
 atividade = "projetos de arquitetura"
 cnaes = ["7111100"]
 
+# Construtoras e incorporadoras (trilha própria, pedido do Felipe em 01/12/2026): empreendimentos maiores,
+# multidisciplinares, com forte demanda de projetos em BIM. Entra junto com as outras trilhas, não no lugar delas.
+[[segmento]]
+id = "incorporadora"
+trilha = "construtora"
+rotulo = "Incorporadora"
+atividade = "incorporação imobiliária"
+cnaes = ["4110700"]
+
 [[segmento]]
 id = "construcao"
+trilha = "construtora"
 rotulo = "Construtora"
 atividade = "construção"
 cnaes = ["4120400"]
@@ -146,12 +163,13 @@ atividade = "obras e serviços públicos"
 [fila]
 meta = 15
 licitacao = 5
+construtora = 3
 pericia = 4
-projeto = 6
+projeto = 3
 
 [saida]
 max_empresas = 3000      # quantas entram no painel (as mais prioritárias)
-max_por_trilha = { licitacao = 600, pericia = 800, projeto = 1600 }
+max_por_trilha = { licitacao = 600, construtora = 800, pericia = 800, projeto = 1600 }
 painel_titulo = "Prospecção Elétrica"
 
 [remetente]
@@ -182,6 +200,15 @@ texto = "{saudacao}! Sou o {nome}, engenheiro eletricista ({registro}). Encontre
 [[mensagem]]
 trilha = "pericia"
 texto = "Olá! Aqui é o {nome}, engenheiro eletricista ({registro}). Faço laudos técnicos e atuo como assistente técnico em ações que dependem de prova técnica na área elétrica (danos elétricos, incêndio, instalações fora de norma, energia solar, medição e TOI da concessionária). Vi que o {empresa} atua em {cidade}: vocês costumam ter demandas assim? Se não fizer sentido, é só me falar."
+
+# --- Construtoras e incorporadoras (01/12/2026): projetos em BIM, elétrico + compatibilização com as demais disciplinas.
+[[mensagem]]
+trilha = "construtora"
+texto = "{saudacao}, tudo bem? Aqui é o {nome}, engenheiro eletricista ({registro}). Desenvolvo projetos em BIM para construtoras e incorporadoras: instalações elétricas, SPDA e cabeamento, com compatibilização com a arquitetura e as demais disciplinas, entregando em IFC, RVT ou DWG. Vi a {empresa} em {cidade} e queria saber se vocês têm empreendimentos em fase de projeto em que eu possa ajudar. Se no momento não for o caso, sem problema!"
+
+[[mensagem]]
+trilha = "construtora"
+texto = "{saudacao}! Sou o {nome}, engenheiro eletricista ({registro}). Trabalho com projetos complementares em BIM para obras residenciais, comerciais e de maior porte: elétrica, SPDA, cabeamento estruturado e compatibilização entre as disciplinas do empreendimento. A {empresa} costuma terceirizar projetos complementares? Se não for o caso agora, sem problema!"
 
 # --- Licitação: sem modelos próprios; usa os textos genéricos de projeto acima (pedido do Felipe,
 # 09/11/2026: abordagem inicial genérica, sem citar o contrato/órgão).

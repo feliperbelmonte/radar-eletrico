@@ -131,6 +131,7 @@
   input.data { font: inherit; font-size: 0.8rem; padding: 5px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); }
   .tags .trilha { font-weight: 600; }
   .tags .trilha.licitacao { background: var(--warn-soft); color: var(--warn); }
+  .tags .trilha.construtora { background: var(--accent-soft); color: var(--accent-ink); font-style: italic; }
   .tags .trilha.pericia { background: var(--accent-soft); color: var(--accent-ink); }
   .sinal { font-size: 0.82rem; color: var(--text-muted); background: var(--warn-soft); border-radius: 7px; padding: 7px 10px; }
   .chip.hoje { border-color: var(--wa); color: var(--wa); font-weight: 600; }
@@ -187,7 +188,7 @@
     <input type="search" id="busca" placeholder="Buscar empresa, cidade ou telefone…" aria-label="Buscar">
     <select id="uf" aria-label="Estado"><option value="">Todas as UF</option></select>
     <select id="seg" aria-label="Segmento"><option value="">Todos os segmentos</option></select>
-    <select id="tri" aria-label="Trilha"><option value="">Todas as trilhas</option><option value="licitacao">Licitação ganha</option><option value="pericia">Perícia</option><option value="projeto">Projeto</option></select>
+    <select id="tri" aria-label="Trilha"><option value="">Todas as trilhas</option><option value="licitacao">Licitação ganha</option><option value="construtora">Construtora/BIM</option><option value="pericia">Perícia</option><option value="projeto">Projeto</option></select>
     <div class="chips" id="chips"></div>
   </div>
   <p class="contagem" id="contagem"></p>
@@ -208,8 +209,8 @@ const FILA = {};
 
 const META_DIA = (typeof FILA === "object" && FILA.meta) || 15;
 // Cota diária por trilha (prospeccao.toml [fila]); a sobra de uma trilha vai para as outras
-const COTAS = { licitacao: FILA.licitacao ?? 5, pericia: FILA.pericia ?? 4, projeto: FILA.projeto ?? 6 };
-const ORDEM_TRILHAS = ["licitacao", "pericia", "projeto"];
+const COTAS = { licitacao: FILA.licitacao ?? 5, construtora: FILA.construtora ?? 0, pericia: FILA.pericia ?? 4, projeto: FILA.projeto ?? 6 };
+const ORDEM_TRILHAS = ["licitacao", "construtora", "pericia", "projeto"];
 const trilhaDe = (l) => l.trilha || "projeto";
 // Follow-up desligado (decisão do Felipe, 10/11/2026: não voltar a falar com quem não respondeu;
 // sem resposta em 5 dias úteis → a triagem marca "Sem resposta"). Para religar: FOLLOWUP_ATIVO = true.
@@ -233,7 +234,7 @@ const STATUS = [
   ["pulada", "Pulada (não enviada)"],
 ];
 const ROTULO = Object.fromEntries(STATUS);
-const ROTULO_TRILHA = { licitacao: "Licitação ganha", pericia: "Perícia", projeto: "Projeto" };
+const ROTULO_TRILHA = { licitacao: "Licitação ganha", construtora: "Construtora/BIM", pericia: "Perícia", projeto: "Projeto" };
 const estado = { filtro: "hoje", uf: "", seg: "", tri: "", q: "", limite: 30 };
 let demandas = {};   // id -> demanda de plataforma (Workana, 99Freelas...), gravada pela tarefa agendada
 const ST_DEMANDA = [["nova", "Nova"], ["fila", "Na fila de envio"], ["proposta", "Proposta enviada"], ["ganha", "Ganha"], ["descartada", "Descartada"]];

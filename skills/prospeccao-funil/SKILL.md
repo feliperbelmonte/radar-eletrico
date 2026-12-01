@@ -19,7 +19,8 @@ description: Visão geral do funil de prospecção do Felipe (engenheiro eletric
 - **Trilhas** (campo `trilha` em cada empresa e no status; cota diária na Fila de hoje em `[fila]` do `prospeccao.toml`):
   - `licitacao` — venceu contrato público recente na área elétrica (API de contratos do PNCP); mensagem cita órgão e objeto e oferece reforço em projeto executivo, as built, ART e documentação de prazo.
   - `pericia` — escritórios de advocacia; laudo/parecer técnico e assistente técnico. Ver skill `prospeccao-pericia` (inclui cadastro de perito nos tribunais).
-  - `projeto` — demais segmentos (instaladoras, construtoras, arquitetura, engenharia...).
+  - `construtora` — construtoras (4120-4/00) e incorporadoras (4110-7/00) de pequeno porte para cima, sem exigir Simples, 3+ anos (pedido do Felipe, 01/12/2026): obras maiores e multidisciplinares, oferta de projetos em BIM (elétrico, SPDA, cabeamento + compatibilização com as demais disciplinas). Cota de 3 por dia; não substitui as outras trilhas.
+  - `projeto` — demais segmentos (instaladoras, arquitetura, engenharia...).
 - **Filtros desde 05/11/2026** (decisão do Felipe): optantes do Simples Nacional, ME para cima, 10+ anos; trilha licitação dispensa Simples e aceita 2+ anos.
 - **Demandas em plataformas** (Workana, 99Freelas): aba própria no painel, coleção `demandas`. Ver skill `prospeccao-plataformas`.
 

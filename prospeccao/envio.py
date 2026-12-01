@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 BRT = timezone(timedelta(hours=-3))
-ORDEM_TRILHAS = ("licitacao", "pericia", "projeto")
+ORDEM_TRILHAS = ("licitacao", "construtora", "pericia", "projeto")
 
 
 def ler_painel(painel: Path) -> tuple[list[dict], dict]:
@@ -79,8 +79,8 @@ def motivo_invalido(l: dict) -> str | None:
 def montar_fila(leads: list[dict], fila_cfg: dict, status: dict, agora: datetime, meta: int | None = None) -> list[dict]:
     hoje = agora.astimezone(BRT).date()
     meta = meta or fila_cfg.get("meta") or 15
-    cotas = {"licitacao": fila_cfg.get("licitacao", 5), "pericia": fila_cfg.get("pericia", 4),
-             "projeto": fila_cfg.get("projeto", 6)}
+    cotas = {"licitacao": fila_cfg.get("licitacao", 5), "construtora": fila_cfg.get("construtora", 0),
+             "pericia": fila_cfg.get("pericia", 4), "projeto": fila_cfg.get("projeto", 6)}
     feitos_por: dict[str, int] = {}
     feitos = 0
     for l in leads:
