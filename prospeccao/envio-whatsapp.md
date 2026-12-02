@@ -16,9 +16,10 @@
 1. **Dados:**
    - `Artifact` action `read`, url `https://claude.ai/artifact/BAJojSBRshrr1MRC4Eoujg`, `path: "index.html"` → arquivo local com a lista (não leia; o script lê).
    - `ArtifactData` action `list`, coleção `status`, `query.limit` 1000, `out_dir` = `<pasta>/db` (siga `next_cursor`).
-   - `python prospeccao/envio.py fila --painel <index.html> --status <pasta>/db/status` → lista numerada e o arquivo `<pasta>/db/fila_envio.json` com `url`, `inicio` (40 primeiros caracteres da mensagem) de cada uma. Se o script estiver no computador e o banco na nuvem (ou o contrário), copie os arquivos para o mesmo lado antes.
+   - `python prospeccao/envio.py fila --painel <index.html> --status <pasta>/db/status --meta 80` → lista numerada e o arquivo `<pasta>/db/fila_envio.json` com `url`, `inicio` (40 primeiros caracteres da mensagem) de cada uma. Se o script estiver no computador e o banco na nuvem (ou o contrário), copie os arquivos para o mesmo lado antes.
    - Lista vazia: notifique "Prospecção: as 50 de hoje já foram enviadas" e encerre.
-2. **Avisar que começou** (PushNotification, status proactive): "Prospecção: abrindo as <n> conversas de hoje no Chrome — é só dar Enter em cada uma."
+2. **Avisar que começou** (PushNotification, status proactive): "Prospecção: abrindo as conversas de hoje no Chrome (meta 50) — é só dar Enter em cada uma."
+   - **Meta (decisão do Felipe, 02/12/2026): 50 ENVIADAS por dia** (antes 15). Sem WhatsApp/sem envio não conta; siga pela fila (`--meta 80` dá folga para as puladas) até completar 50.
 3. **Para cada empresa, em ordem** (Claude in Chrome, uma aba só, de preferência a do WhatsApp Web se já existir):
    1. `navigate` para a `url` (web.whatsapp.com/send?phone=…&text=…). Espere a conversa carregar (até 25 s).
    2. Se aparecer "número de telefone compartilhado por url é inválido" (ou equivalente): marque como pulada (passo 5 com `--pulada "sem WhatsApp"`) e vá para a próxima.
@@ -118,3 +119,7 @@
   - Enquanto o Felipe não aparece, adiante a varredura (só lê o `#pane-side`, não mexe no `#main`) em vez de ficar só esperando.
   - Cada `navigate` com rascunho na caixa dá "Leave site? … unsaved changes lost": o rascunho some (não fica salvo na conversa). As 2 primeiras (Correia, Joanni) ele enviou mesmo assim antes da troca — a checagem de histórico (send?phone sem text) na volta é que pegou.
   - Lote único por empresa com o JS de checagem dando `throw` (HIST/SEMWA/OUTRA) seguiu funcionando; 2 JS de espera de 36 s num mesmo `browser_batch` (~75 s) não estourou.
+- 2026-12-02 (continuação a pedido do Felipe, ~09h30–10h00) — **meta passou a 50/dia** (roteiro e `envio.py` atualizados). Completou 50 enviadas no dia em ~30 min (38 nesta continuação), mais 1 sem WhatsApp (Gastao Kost). O Felipe envia em <10 s; as poucas que passaram de 1 lote de espera saíram no 2º. Lições:
+  - Para 50/dia, `fila --meta 80` dá folga para puladas; antes do meio-dia a saudação "Bom dia" vem certa — depois das 12h gere a fila de novo.
+  - Depois do último envio, não navegue mais na aba sem necessidade: o "Leave site?" descarta também o que o Felipe estiver digitando numa resposta.
+  - Bot de atendimento (ex.: Kovalhuk, "Direito de Saúde") responde na hora: é mensagem automática, não grava nada.

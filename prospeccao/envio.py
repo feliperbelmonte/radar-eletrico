@@ -9,7 +9,7 @@ O Felipe só aperta Enter; a Claude abre cada conversa com a mensagem já escrit
   marcar  → monta o documento de status "contatado" de uma empresa (para o ArtifactData "set").
 
 Uso:
-  python prospeccao/envio.py fila   --painel index.html --status DIR [--agora ISO] [--meta 15]
+  python prospeccao/envio.py fila   --painel index.html --status DIR [--agora ISO] [--meta 50]
   python prospeccao/envio.py marcar --painel index.html --cnpj CNPJ --saida DIR [--status DIR] [--pulada "motivo"]
 """
 from __future__ import annotations
@@ -78,7 +78,7 @@ def motivo_invalido(l: dict) -> str | None:
 
 def montar_fila(leads: list[dict], fila_cfg: dict, status: dict, agora: datetime, meta: int | None = None) -> list[dict]:
     hoje = agora.astimezone(BRT).date()
-    meta = meta or fila_cfg.get("meta") or 15
+    meta = meta or fila_cfg.get("meta") or 50
     cotas = {"licitacao": fila_cfg.get("licitacao", 5), "construtora": fila_cfg.get("construtora", 0),
              "pericia": fila_cfg.get("pericia", 4), "projeto": fila_cfg.get("projeto", 6)}
     feitos_por: dict[str, int] = {}
