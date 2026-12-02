@@ -18,6 +18,7 @@ Contexto geral, painel e ciclo de aprendizado: skill `prospeccao-funil`.
 
 - Segmento `advocacia` (CNAE 6911-7/01) no `prospeccao.toml`, com os mesmos filtros (Simples, ME+, 10+ anos). Textos próprios em `[[mensagem]]` com `trilha = "pericia"`.
 - Escritórios mais prováveis: consumidor, cível/securitário, imobiliário e empresarial. Trabalhista só para acidente/instalação, nunca periculosidade.
+- **Desde 02/12/2026 a fila de perícia só vai para escritórios com processo na área elétrica** (coleção `pericia_alvo`, montada pelo `prospeccao/djen.py` a partir do Diário de Justiça Eletrônico): consumidor x Copel (danos elétricos, oscilação, TOI, solar), cível/incêndio (curto-circuito, choque), seguros (regresso) e trabalhista com eletricidade (NR-10, SEP, choque) — áreas escolhidas pelo Felipe. A mensagem continua sem citar periculosidade.
 - Tom: formal-cordial, termos do meio jurídico (assistente técnico, quesitos, laudo pericial, perito do juízo, instruir a inicial). Nunca prometer resultado do processo.
 - Na resposta: perguntar área de atuação do escritório e se há caso em andamento; propor uma conversa curta. Honorários de assistente técnico: por etapa (análise inicial, quesitos, acompanhamento da diligência, parecer), definidos com o Felipe antes de qualquer valor.
 
@@ -36,3 +37,4 @@ Juiz nomeia peritos a partir do cadastro eletrônico do tribunal (CPTEC, Resolu�
 
 <!-- Formato: - AAAA-MM-DD — lição. Evidência: ... [hipótese | confirmada] -->
 - 2026-11-05 — Felipe decidiu oferecer laudo/perícia para escritórios de advocacia e tribunais, sempre dentro da área elétrica. Evidência: decisão do Felipe. [confirmada]
+- 2026-12-02 — Felipe pediu para mandar perícia só a escritórios da área técnica dele (muitas respostas de escritórios de outras áreas). Filtro pelo DJEN (TJPR + TRT9). Evidência: pedido do Felipe. [confirmada]

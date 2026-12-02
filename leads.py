@@ -53,6 +53,7 @@ E_TIPO_LOG, E_LOG, E_NUM, E_COMPL, E_BAIRRO, E_CEP, E_UF, E_MUN = 13, 14, 15, 16
 E_DDD1, E_TEL1, E_DDD2, E_TEL2, E_EMAIL = 21, 22, 23, 24, 27
 EMP_RAZAO, EMP_PORTE = 1, 5
 SIMPLES_OPCAO, SIMPLES_MEI = 1, 4
+SOC_TIPO, SOC_NOME = 1, 2  # Socios: identificador 2 = pessoa física
 API_CONTRATOS = "https://pncp.gov.br/api/consulta/v1/contratos"
 PORTES = {"00": "Não informado", "01": "Microempresa", "03": "Pequeno porte", "05": "Demais"}
 
@@ -453,6 +454,23 @@ def coletar(fonte: Fonte, cfg: dict, hoje: date, sinais: dict[str, dict] | None 
                 candidatos[basico]["porte"] = c[EMP_PORTE]
         fonte.liberar(caminho)
 
+    # Sócios dos escritórios de advocacia (trilha perícia): o Diário de Justiça lista os advogados pelo nome
+    # e o nome do sócio diz de qual escritório ele é (prospeccao/djen.py). Sem o arquivo, segue sem sócios.
+    pericia = {b for b, e in candidatos.items() if e["trilha"] == "pericia"}
+    if pericia:
+        for parte in range(cfgf["partes"]):
+            try:
+                caminho = fonte.abrir(f"Socios{parte}.zip")
+                for linha in linhas_zip(caminho):
+                    basico = linha[1:9].decode("latin-1")
+                    if basico in pericia:
+                        c = campos(linha)
+                        if len(c) > SOC_NOME and c[SOC_TIPO] == "2" and c[SOC_NOME].strip():
+                            candidatos[basico].setdefault("socios", []).append(c[SOC_NOME].strip())
+                fonte.liberar(caminho)
+            except (OSError, zipfile.BadZipFile, urllib.error.URLError) as ex:
+                log(f"[WARN] Socios{parte}.zip indisponível ({type(ex).__name__}): perícia sem sócios desta parte")
+
     # Simples Nacional e MEI
     caminho = fonte.abrir("Simples.zip")
     for linha in linhas_zip(caminho):
@@ -564,6 +582,7 @@ def para_painel(e: dict, cfg: dict) -> dict:
         "email": e["email"],
         "mensagem": msg,
         "modelo": msgs[i].get("id", i + 1),  # para medir qual texto responde melhor
+        **({"socios": [titulo(x) for x in e["socios"][:10]]} if e.get("socios") else {}),
     }
 
 

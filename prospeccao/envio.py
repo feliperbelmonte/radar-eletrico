@@ -9,7 +9,8 @@ O Felipe só aperta Enter; a Claude abre cada conversa com a mensagem já escrit
   marcar  → monta o documento de status "contatado" de uma empresa (para o ArtifactData "set").
 
 Uso:
-  python prospeccao/envio.py fila   --painel index.html --status DIR [--agora ISO] [--meta 50]
+  python prospeccao/envio.py fila   --painel index.html --status DIR --alvos DIR [--agora ISO] [--meta 80]
+            (--alvos = coleção "pericia_alvo" baixada; sem ela, a perícia não é filtrada)
   python prospeccao/envio.py marcar --painel index.html --cnpj CNPJ --saida DIR [--status DIR] [--pulada "motivo"]
 """
 from __future__ import annotations
@@ -76,7 +77,10 @@ def motivo_invalido(l: dict) -> str | None:
     return None
 
 
-def montar_fila(leads: list[dict], fila_cfg: dict, status: dict, agora: datetime, meta: int | None = None) -> list[dict]:
+def montar_fila(leads: list[dict], fila_cfg: dict, status: dict, agora: datetime, meta: int | None = None,
+                alvos: dict | None = None) -> list[dict]:
+    """alvos: coleção "pericia_alvo" (djen.py). Quando passada, perícia só vai para quem está nela
+    (decisão do Felipe, 02/12/2026: só escritórios que atuam em processos com questão elétrica)."""
     hoje = agora.astimezone(BRT).date()
     meta = meta or fila_cfg.get("meta") or 50
     cotas = {"licitacao": fila_cfg.get("licitacao", 5), "construtora": fila_cfg.get("construtora", 0),
@@ -90,6 +94,8 @@ def montar_fila(leads: list[dict], fila_cfg: dict, status: dict, agora: datetime
     vagas = max(0, meta - feitos)
     livres = {t: [] for t in ORDEM_TRILHAS}
     for l in leads:
+        if alvos is not None and trilha(l) == "pericia" and l["cnpj"] not in alvos:
+            continue
         if status.get(l["cnpj"], {}).get("status", "a_contatar") == "a_contatar" and l.get("celular") and not motivo_invalido(l):
             livres.get(trilha(l), livres["projeto"]).append(l)
     escolhidos: list[dict] = []
@@ -141,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     a1.add_argument("--status", type=Path, required=True)
     a1.add_argument("--agora")
     a1.add_argument("--meta", type=int)
+    a1.add_argument("--alvos", type=Path, help="pasta da coleção pericia_alvo (perícia só para esses CNPJs)")
     a2 = sub.add_parser("marcar")
     a2.add_argument("--painel", type=Path, required=True)
     a2.add_argument("--cnpj", required=True)
@@ -154,7 +161,8 @@ def main(argv: list[str] | None = None) -> int:
         agora = agora.replace(tzinfo=BRT)
     leads, fila_cfg = ler_painel(a.painel)
     if a.cmd == "fila":
-        itens = montar_fila(leads, fila_cfg, ler_colecao(a.status), agora, a.meta)
+        alvos = ler_colecao(a.alvos) if a.alvos else None
+        itens = montar_fila(leads, fila_cfg, ler_colecao(a.status), agora, a.meta, alvos)
         out = Path(a.status).parent / "fila_envio.json"
         out.write_text(json.dumps(itens, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"# {len(itens)} conversas para abrir (detalhes com url em {out})")

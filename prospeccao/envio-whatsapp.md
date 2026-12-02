@@ -16,7 +16,14 @@
 1. **Dados:**
    - `Artifact` action `read`, url `https://claude.ai/artifact/BAJojSBRshrr1MRC4Eoujg`, `path: "index.html"` → arquivo local com a lista (não leia; o script lê).
    - `ArtifactData` action `list`, coleção `status`, `query.limit` 1000, `out_dir` = `<pasta>/db` (siga `next_cursor`).
-   - `python prospeccao/envio.py fila --painel <index.html> --status <pasta>/db/status --meta 80` → lista numerada e o arquivo `<pasta>/db/fila_envio.json` com `url`, `inicio` (40 primeiros caracteres da mensagem) de cada uma. Se o script estiver no computador e o banco na nuvem (ou o contrário), copie os arquivos para o mesmo lado antes.
+   - `ArtifactData` action `list`, coleção `pericia_alvo`, `query.limit` 1000, `out_dir` = `<pasta>/db` (escritórios que atuam na área elétrica; ver passo 1b).
+   - **1b. Perícia só para quem atua na área (decisão do Felipe, 02/12/2026):** atualize a coleção `pericia_alvo` com o Diário de Justiça Eletrônico antes da fila:
+     1. No Chrome, numa aba nova (não a do WhatsApp), abra `https://comunicaapi.pje.jus.br/api/v1/comunicacao?siglaTribunal=TJPR&texto=x&itensPorPagina=1` (o CNJ bloqueia o GitHub Actions e a nuvem; só o Chrome do Felipe alcança).
+     2. `javascript_tool`: `window.__DJEN_DESDE='<dia seguinte ao maior ultimaPublicacao/atualizadoEm da coleção, no máximo 7 dias atrás>'; window.__DJEN_ATE='<ontem>';` + o conteúdo de `prospeccao/djen.js`. Repita a chamada enquanto devolver "PENDENTE".
+     3. `javascript_tool`: `window.__djenTexto()` e depois `get_page_text` → salve as linhas em `<pasta>/djen.txt` (Write).
+     4. `python prospeccao/djen.py casar --painel <index.html> --linhas <pasta>/djen.txt --alvos <pasta>/db/pericia_alvo --saida <pasta>/alvos` → grave cada `lote*.json` com `ArtifactData` `batch`; para os CNPJs em `existentes_atualizar`, faça `get` e ponha `if_version` no item antes de gravar. Feche a aba do DJEN.
+     5. Se o DJEN falhar, siga com a coleção como está (não pare os envios).
+   - `python prospeccao/envio.py fila --painel <index.html> --status <pasta>/db/status --alvos <pasta>/db/pericia_alvo --meta 80` (sem `--alvos` a perícia sai sem filtro: não use). → lista numerada e o arquivo `<pasta>/db/fila_envio.json` com `url`, `inicio` (40 primeiros caracteres da mensagem) de cada uma. Se o script estiver no computador e o banco na nuvem (ou o contrário), copie os arquivos para o mesmo lado antes.
    - Lista vazia: notifique "Prospecção: as 50 de hoje já foram enviadas" e encerre.
 2. **Avisar que começou** (PushNotification, status proactive): "Prospecção: abrindo as conversas de hoje no Chrome (meta 50) — é só dar Enter em cada uma."
    - **Meta (decisão do Felipe, 02/12/2026): 50 ENVIADAS por dia** (antes 15). Sem WhatsApp/sem envio não conta; siga pela fila (`--meta 80` dá folga para as puladas) até completar 50.
@@ -123,3 +130,7 @@
   - Para 50/dia, `fila --meta 80` dá folga para puladas; antes do meio-dia a saudação "Bom dia" vem certa — depois das 12h gere a fila de novo.
   - Depois do último envio, não navegue mais na aba sem necessidade: o "Leave site?" descarta também o que o Felipe estiver digitando numa resposta.
   - Bot de atendimento (ex.: Kovalhuk, "Direito de Saúde") responde na hora: é mensagem automática, não grava nada.
+- 2026-12-02 (com o Felipe) — **perícia só para escritórios que atuam na área elétrica** (muitas respostas de escritórios de outras áreas). Fonte: DJEN (comunicaapi.pje.jus.br), publicações do TJPR (danos elétricos, oscilação, descarga, TOI, fotovoltaico, curto-circuito, choque, sobretensão) e TRT9 (eletricidade, choque, SEP, NR-10). Carga inicial: jun–dez/2026, ~4.400 publicações, 1.993 grupos de advogados → 39 escritórios do painel na coleção `pericia_alvo`. Lições:
+  - O CNJ responde 403 para o GitHub Actions e a nuvem: só o Chrome do Felipe alcança. Limite de 20 consultas/minuto.
+  - Nome do escritório × advogado: "Sociedade Individual" só casa pelo nome completo do advogado; sobrenomes de sócios ("Salata & Wippel") só se aparecem juntos na mesma publicação; nomes comuns ("Oliveira Lima", "Paula Souza", "Pinheiro") não casam. O `leads.py` agora guarda os sócios (pessoa física) dos escritórios de perícia — quando o painel tiver `socios`, o casamento pelo nome do sócio é o mais seguro.
+  - Para carga grande, case no navegador (lista de candidatos no JS) e traga só os casados; `djen.py importar` aplica a mesma régua.

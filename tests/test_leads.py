@@ -141,6 +141,11 @@ class TestPipeline(unittest.TestCase):
             simples.append(["77777777", "S", "20200101", "", "S", "20200101", ""])
             escrever_zip(d, "Simples.zip", simples)
             escrever_zip(d, "Municipios.zip", [["7535", "CURITIBA"], ["8179", "JOINVILLE"]])
+            escrever_zip(d, "Socios0.zip", [
+                ["12121212", "2", "JOAO DA SILVA", "***123456**", "22", "20100101", "", "", "", "00", "5"],
+                ["12121212", "1", "HOLDING X LTDA", "00000000000100", "22", "20100101", "", "", "", "00", "0"],
+                ["11111111", "2", "SOCIO DE OUTRA TRILHA", "***654321**", "49", "20100101", "", "", "", "00", "5"],
+            ])
             contratos = d / "contratos.json"
             contratos.write_text(json.dumps({"data": [{
                 "niFornecedor": "13131313000100", "tipoPessoa": "PJ", "valorGlobal": 480000,
@@ -177,6 +182,8 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(adv["trilha"], "pericia")
             self.assertIn("assistente técnico", adv["mensagem"])
             self.assertNotIn("periculosidade", adv["mensagem"])
+            self.assertEqual(adv["socios"], ["Joao da Silva"])  # só pessoa física, só da trilha perícia
+            self.assertNotIn("socios", por_nome["Luz Forte"])
             carlos = por_nome["Carlos Instalacoes Eletricas"]
             self.assertEqual(carlos["celular"], "41988880002")  # matriz, não a filial
             self.assertIn("instalações elétricas", carlos["mensagem"])

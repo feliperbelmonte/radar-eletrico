@@ -239,6 +239,7 @@ const estado = { filtro: "hoje", uf: "", seg: "", tri: "", q: "", limite: 30 };
 let demandas = {};   // id -> demanda de plataforma (Workana, 99Freelas...), gravada pela tarefa agendada
 const ST_DEMANDA = [["nova", "Nova"], ["fila", "Na fila de envio"], ["proposta", "Proposta enviada"], ["ganha", "Ganha"], ["descartada", "Descartada"]];
 let marcas = {};      // cnpj -> {status, quando, nota}
+let alvosPericia = null; // cnpj -> evidência do Diário de Justiça (coleção "pericia_alvo"); perícia só para eles
 let triagemDocs = {}; // id -> sugestão gravada pela triagem diária do WhatsApp (coleção "triagem")
 let triagens = {};    // cnpj -> sugestão pendente mais recente (sem "resolvido")
 function montarTriagens() {
@@ -293,7 +294,10 @@ function filaHoje() {
   for (const l of novoFeito) feitosPor[trilhaDe(l)] = (feitosPor[trilhaDe(l)] || 0) + 1;
   const livres = {};
   for (const t of ORDEM_TRILHAS) livres[t] = [];
-  for (const l of LEADS) if (statusDe(l) === "a_contatar" && passaFiltros(l)) (livres[trilhaDe(l)] || livres.projeto).push(l);
+  for (const l of LEADS) {
+    if (trilhaDe(l) === "pericia" && alvosPericia && !alvosPericia[l.cnpj]) continue; // só escritórios da área elétrica
+    if (statusDe(l) === "a_contatar" && passaFiltros(l)) (livres[trilhaDe(l)] || livres.projeto).push(l);
+  }
   const escolhidos = new Set();
   for (const t of ORDEM_TRILHAS) {
     const n = Math.max(0, (COTAS[t] || 0) - (feitosPor[t] || 0));
@@ -635,6 +639,12 @@ iniciar();
     for (const d of snap.docs) novo[d.id] = d.data();
     triagemDocs = novo; montarTriagens();
     render(); aplicarTriagensAuto();
+  }, () => {});
+  db.collection("pericia_alvo").onSnapshot((snap) => {
+    const novo = {};
+    for (const d of snap.docs) novo[d.id] = d.data();
+    alvosPericia = novo;
+    render();
   }, () => {});
   db.collection("demandas").onSnapshot((snap) => {
     const novo = {};
