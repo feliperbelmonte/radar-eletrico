@@ -1,0 +1,11 @@
+name: Teste DJEN (temporário)
+on:
+  push:
+    branches: [teste-djen]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 30 -o r.json -w "HTTP %{http_code}\n" -H "User-Agent: Mozilla/5.0" "https://comunicaapi.pje.jus.br/api/v1/comunicacao?siglaTribunal=TJPR&texto=danos%20el%C3%A9tricos&dataDisponibilizacaoInicio=2026-11-01&dataDisponibilizacaoFim=2026-11-30&itensPorPagina=5&pagina=1" || true
+          head -c 200 r.json || true
