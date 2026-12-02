@@ -15,6 +15,8 @@
 
 - 01/12/2026 — O Felipe pediu para procurar também serviços grandes de construtoras e incorporadoras, inclusive multidisciplinares, e projetos BIM (forte demanda), como acréscimo ao foco atual: termos novos (BIM, projetos complementares, compatibilização, construtora, incorporadora) e demanda BIM/multidisciplinar entra inteira, com encaixe "BIM/construtora" e as disciplinas fora da elétrica citadas no resumo.
 
+- 02/12/2026 — O Felipe pediu para procurar também serviços de **planejador de obra home office**: termos novos (planejador de obras, planejamento de obras, planejamento e controle de obras, cronograma de obra, MS Project, Primavera P6, curva S, EAP, medição de obra); entra planejamento 100% remoto de qualquer tipo de obra (cronograma/linha de base, EAP, curva S, controle de avanço, medições, relatórios), encaixe "Planejamento de obra", com proposta própria (experiência dele como planejador de obras de energia em MS Project). Fica fora se exigir presença na obra ou for vaga CLT. Na mesma conversa, a meta da fila de WhatsApp subiu de 15 para 50 contatos por dia.
+
 ## Passo a passo do que a tarefa faz
 
 1. Abre o navegador embutido do app Claude no computador do Felipe (sem controle do computador; se pedir login/captcha, avisa por push e encerra).

@@ -16,6 +16,8 @@ Contexto geral, painel e ciclo de aprendizado: skill `prospeccao-funil`. Propost
 
 Termos: `projeto elétrico`, `engenheiro eletricista`, `spda`, `aterramento`, `laudo elétrico`, `subestação`, `fotovoltaico`, `energia solar`, `homologação`, `as built elétrico`, `perícia elétrica`, `diagrama unifilar`, `luminotécnico`, `qibuilder`.
 
+Planejamento de obra home office (desde 02/12/2026): `planejador de obras`, `planejamento de obras`, `planejamento e controle de obras`, `cronograma de obra`, `ms project`, `primavera p6`, `curva s`, `eap`, `medição de obra`.
+
 Para cada demanda nova, abrir a página dela e ler com `get_page_text` (só leitura): resumo do que pedem (1 frase), local, quando foi publicada, quantas propostas já tem.
 
 ## O que entra
@@ -23,6 +25,7 @@ Para cada demanda nova, abrir a página dela e ler com `get_page_text` (só leit
 - Só projetos no Brasil (decisão de 16/11/2026): na Workana, buscar com `&country=BR` e descartar item cujo `country` não seja Brasil.
 - Só o que o Felipe entrega 100% em home office (decisão dele em 16/11/2026: não quer sair de casa para nada): projeto elétrico BT/MT, SPDA, aterramento, laudos documentais, ART, subestação, fotovoltaico (projeto, homologação, modelagem/estudo), as built a partir de documentos, diagramas elétricos, luminotécnico, memorial, parecer/perícia técnica elétrica feita por documentos.
 - Fora: qualquer coisa que exija ir ao local (visita técnica, levantamento em campo, vistoria, instalação, montagem, comissionamento, diária presencial), execução de obra, projeto arquitetônico (ele não faz; trabalha sobre o arquitetônico pronto do cliente, em BIM no QiBuilder), estrutural/hidráulico sem parte elétrica, eletrônica/PCB, site/marketing, programação de CLP pura, vaga CLT.
+- Planejamento de obra 100% remoto (decisão de 02/12/2026), de qualquer tipo de obra: cronograma e linha de base em MS Project/Primavera P6, EAP, curva S, controle de avanço, medições, relatórios gerenciais, replanejamento. Encaixe "Planejamento de obra". Fica fora se exigir presença na obra ou for vaga CLT.
 - Demanda mista (ex.: elétrico + hidráulico): entra, com a observação de que ele faz só a parte elétrica.
 - Perícia de periculosidade/insalubridade: fora (CLT art. 195, exclusiva de engenheiro ou médico do trabalho).
 - Demanda com mais de 30 dias ou já encerrada: fora.

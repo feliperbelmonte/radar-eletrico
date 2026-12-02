@@ -160,12 +160,13 @@ rotulo = "Venceu licitação"
 atividade = "obras e serviços públicos"
 
 # Fila de hoje no painel: quantas de cada trilha por dia (o que faltar numa trilha é completado pelas outras).
+# 02/12/2026: Felipe pediu para subir de 15 para 50 contatos por dia.
 [fila]
-meta = 15
-licitacao = 5
-construtora = 3
-pericia = 4
-projeto = 3
+meta = 50
+licitacao = 15
+construtora = 12
+pericia = 12
+projeto = 11
 
 [saida]
 max_empresas = 3000      # quantas entram no painel (as mais prioritárias)

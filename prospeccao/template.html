@@ -165,7 +165,7 @@
   <header class="top">
     <div>
       <h1>Prospecção Elétrica</h1>
-      <div class="sub">Empresas que podem terceirizar projeto elétrico: instaladoras, construtoras, arquitetura, engenharia e indústria. Todo dia útil a "Fila de hoje" traz as 15 novas e os follow-ups vencidos: confira, toque no botão verde e envie.</div>
+      <div class="sub">Empresas que podem terceirizar projeto elétrico: instaladoras, construtoras, arquitetura, engenharia e indústria. Todo dia útil a "Fila de hoje" traz as 50 novas e os follow-ups vencidos: confira, toque no botão verde e envie.</div>
     </div>
     <div class="meta-dia">
       contatos hoje
@@ -207,7 +207,7 @@ const RESUMO = null;
 const FILA = {};
 /* LEADS_DATA_END */
 
-const META_DIA = (typeof FILA === "object" && FILA.meta) || 15;
+const META_DIA = (typeof FILA === "object" && FILA.meta) || 50;
 // Cota diária por trilha (prospeccao.toml [fila]); a sobra de uma trilha vai para as outras
 const COTAS = { licitacao: FILA.licitacao ?? 5, construtora: FILA.construtora ?? 0, pericia: FILA.pericia ?? 4, projeto: FILA.projeto ?? 6 };
 const ORDEM_TRILHAS = ["licitacao", "construtora", "pericia", "projeto"];
