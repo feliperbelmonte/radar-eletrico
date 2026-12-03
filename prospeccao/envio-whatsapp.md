@@ -134,3 +134,4 @@
   - O CNJ responde 403 para o GitHub Actions e a nuvem: só o Chrome do Felipe alcança. Limite de 20 consultas/minuto.
   - Nome do escritório × advogado: "Sociedade Individual" só casa pelo nome completo do advogado; sobrenomes de sócios ("Salata & Wippel") só se aparecem juntos na mesma publicação; nomes comuns ("Oliveira Lima", "Paula Souza", "Pinheiro") não casam. O `leads.py` agora guarda os sócios (pessoa física) dos escritórios de perícia — quando o painel tiver `socios`, o casamento pelo nome do sócio é o mais seguro.
   - Para carga grande, case no navegador (lista de candidatos no JS) e traga só os casados; `djen.py importar` aplica a mesma régua.
+- 2026-12-03 (agendada ~08h56) — extensão do Chrome "não conectada" 2x (com 20 s de intervalo): notifiquei e encerrei antes de baixar dados.
