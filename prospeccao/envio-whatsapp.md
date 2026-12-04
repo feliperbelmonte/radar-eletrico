@@ -25,8 +25,9 @@
      5. Se o DJEN falhar, siga com a coleção como está (não pare os envios).
    - `python prospeccao/envio.py fila --painel <index.html> --status <pasta>/db/status --alvos <pasta>/db/pericia_alvo --meta 80` (sem `--alvos` a perícia sai sem filtro: não use). → lista numerada e o arquivo `<pasta>/db/fila_envio.json` com `url`, `inicio` (40 primeiros caracteres da mensagem) de cada uma. Se o script estiver no computador e o banco na nuvem (ou o contrário), copie os arquivos para o mesmo lado antes.
    - Lista vazia: notifique "Prospecção: as 50 de hoje já foram enviadas" e encerre.
-2. **Avisar que começou** (PushNotification, status proactive): "Prospecção: abrindo as conversas de hoje no Chrome (meta 50) — é só dar Enter em cada uma."
-   - **Meta (decisão do Felipe, 02/12/2026): 50 ENVIADAS por dia** (antes 15). Sem WhatsApp/sem envio não conta; siga pela fila (`--meta 80` dá folga para as puladas) até completar 50.
+2. **Avisar que começou** (PushNotification, status proactive): "Prospecção (<manhã|tarde>): abrindo as conversas no Chrome (meta 25, uma a cada 2–5 min) — é só dar Enter em cada uma."
+   - **Meta (decisão do Felipe, 04/12/2026): 25 ENVIADAS por execução, em duas execuções por dia — manhã (~08h55) e tarde (~13h50) —, total 50/dia.** Sem WhatsApp/sem envio não conta; siga pela fila (`--meta 80` dá folga para as puladas) até completar 25 nesta execução. Conte só as enviadas nesta execução (a da tarde não compensa o que faltou de manhã, nem o contrário).
+   - **Intervalo aleatório entre envios (decisão do Felipe, 04/12/2026, para não arriscar bloqueio do WhatsApp):** antes da 1ª empresa, sorteie os intervalos uma vez, todos diferentes: `python3 -c "import random; print(random.sample(range(120, 301), 25))"` (segundos, de 2 a 5 min). Depois que o Felipe enviar a empresa *i* (ENVIADO confirmado), espere o intervalo *i* com `sleep` no Bash da nuvem (`timeout` do Bash ≥ intervalo + 30 s) e só então abra a próxima. Não abra a próxima antes do intervalo, mesmo se ele pedir pressa — se ele quiser mudar a regra, ele diz. Pulada (sem WhatsApp, conversa que não abre, histórico existente) não gasta intervalo: siga para a próxima da fila. Durante o intervalo não navegue na aba (só leitura, se precisar).
 3. **Para cada empresa, em ordem** (Claude in Chrome, uma aba só, de preferência a do WhatsApp Web se já existir):
    1. `navigate` para a `url` (web.whatsapp.com/send?phone=…&text=…). Espere a conversa carregar (até 25 s).
    2. Se aparecer "número de telefone compartilhado por url é inválido" (ou equivalente): marque como pulada (passo 5 com `--pulada "sem WhatsApp"`) e vá para a próxima.
@@ -35,12 +36,12 @@
       - Enviou → passo 5 (contatado) e próxima.
       - Passou o limite sem enviar → não marque nada, siga para a próxima e anote "não enviada".
       - Se o Felipe fechar a aba ou o Chrome parar de responder: encerre e vá ao passo 6.
-4. Entre uma empresa e outra não precisa esperar além do carregamento.
+4. Entre uma empresa e outra, espere o intervalo sorteado (passo 2). Com 25 envios a execução leva ~1h30–2h; não encerre antes por causa do tempo.
 5. **Marcar no painel:** `python prospeccao/envio.py marcar --painel <index.html> --status <pasta>/db/status --cnpj <cnpj> --saida <pasta>/marcar` → imprime `doc_id` e `file_path`. Grave com `ArtifactData` action `set`, coleção `status`, esse `doc_id` e `file_path`. Se `existe` for true (ou o set for recusado por versão), faça `get` do documento e repita o `set` com `if_version` = a versão lida.
 6. **Varredura (pedido do Felipe, 10/11/2026):** com o mesmo WhatsApp Web aberto, faça a triagem do dia seguindo `prospeccao/triagem-whatsapp.md` do passo 1 ao 4 (baixe de novo a coleção `status`, porque ela mudou com os envios; reaproveite o `index.html`). Ela classifica no controle: sem interesse → descartado, "vou deixar anotado" → contato futuro em 30 dias, sem resposta em 5 dias úteis → sem resposta.
 7. **Fim** (PushNotification, uma notificação só): "Prospecção [dia/mês]: <x> enviadas de <n> (<y> sem WhatsApp, <z> não enviadas). Triagem: <resumo do triagem.py gravar>. Destaque: <empresa — motivo>. Painel: https://claude.ai/artifact/BAJojSBRshrr1MRC4Eoujg"
 
-> **Meta diária: 50 ENVIADAS** (pedido do Felipe em 02/12/2026; antes eram 15). Nas lições antigas, onde está "15", leia 50; a fila de reserva passa a ser `fila --meta 150`.
+> **Meta: 25 ENVIADAS por execução (manhã e tarde), 50 por dia, com intervalo aleatório de 2 a 5 min entre os envios** (pedido do Felipe em 04/12/2026; antes, 02/12: 50 de uma vez; antes, 15). Nas lições antigas, onde está "15" ou "50 de uma vez", leia esta regra. A execução da tarde gera a fila de novo (saudação "Boa tarde" sai certa pelo horário).
 
 ## Lições (atualize aqui)
 
