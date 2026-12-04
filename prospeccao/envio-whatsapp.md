@@ -142,4 +142,9 @@
   - Nome que começa com "Escritorio de Advocacia" gera "o escritório Escritorio de…": convém o `envio.py` tirar esse prefixo do nome na mensagem.
   - Varredura: contas comerciais aparecem na lista lateral pelo nome (ex.: "Advocacia Renato Penteado"), não pelo número — confira os nomes das linhas recentes sem número; a maioria das respostas estava atrás da prévia "boa semana" do Felipe.
 - 2026-12-04 (agendada) — extensão do Chrome "não conectada" 2x (com 20 s de intervalo): notifiquei e encerrei antes de baixar dados.
+- 2026-12-04 (continuação a pedido do Felipe, ~09h10–09h45, tudo na nuvem com clone do GitHub) — DJEN de 03/12: 55 publicações, 1 escritório novo em `pericia_alvo` (Nunes da Silveira Advogados). **16 enviadas**, 0 sem WhatsApp. Pulei sem marcar: Escritorio de Advocacia Ivan Rogerio da Silva (prefixo no nome, 2º dia), Schossler & da Silva (conversa não abriu, 3º dia — convém marcar "pulada" à mão) e um MEI cujo nome no cadastro termina com o CPF (a mensagem levaria o número; 17º da fila). Na 17ª enviada (Meic, texto já na caixa) a aba foi para "Desconectando — Não feche esta janela"; não cliquei, perguntei e o Felipe mandou parar por hoje (sem varredura). Lições:
+  - A 1ª ficou ~5 min esperando (o Felipe não estava na frente do Chrome): perguntar com AskUserQuestion ("me avise quando enviar") funcionou como pausa sem perder o rascunho; depois ele enviou cada uma em <10 s.
+  - Nome curto (ex.: "Meic") casa por acaso dentro de outras palavras normalizadas: para o detector de envio use o trecho "a <nome> foi" normalizado.
+  - Palavra do cabeçalho para conta comercial: evite termos genéricos (manutencao, instalacoes, eletrica…) — podem bater com o cabeçalho da conversa anterior.
+  - `envio.py` deveria tirar da fila nome que termina com sequência longa de dígitos (CPF de MEI).
 
