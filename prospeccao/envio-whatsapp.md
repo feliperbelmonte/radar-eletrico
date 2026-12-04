@@ -141,4 +141,5 @@
   - Quando o Felipe troca para uma conversa pessoal na aba (cabeçalho ≠ empresa), parar e perguntar com AskUserQuestion funciona como pausa: a pergunta espera ele voltar. Não leia o conteúdo dessa conversa.
   - Nome que começa com "Escritorio de Advocacia" gera "o escritório Escritorio de…": convém o `envio.py` tirar esse prefixo do nome na mensagem.
   - Varredura: contas comerciais aparecem na lista lateral pelo nome (ex.: "Advocacia Renato Penteado"), não pelo número — confira os nomes das linhas recentes sem número; a maioria das respostas estava atrás da prévia "boa semana" do Felipe.
+- 2026-12-04 (agendada) — extensão do Chrome "não conectada" 2x (com 20 s de intervalo): notifiquei e encerrei antes de baixar dados.
 
