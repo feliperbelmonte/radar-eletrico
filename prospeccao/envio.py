@@ -72,6 +72,10 @@ def motivo_invalido(l: dict) -> str | None:
         return "nome é endereço, não empresa"
     if not [p for p in re.split(r"\s+", nome.lower()) if p and p not in GENERICOS]:
         return "nome sem identificação da empresa"
+    if re.search(r"\d{8,}\s*$", nome):
+        return "nome termina com CPF (MEI)"
+    if re.match(r"(?i)^escrit[oó]rio de advocacia\b", nome):
+        return "nome com prefixo 'Escritorio de Advocacia' (mensagem fica estranha)"
     if re.match(r"(?i)^(ag[eê]ncia regional|prefeitura|c[aâ]mara municipal|secretaria)\b", nome):
         return "órgão público"
     return None

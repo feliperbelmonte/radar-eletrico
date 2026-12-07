@@ -61,3 +61,9 @@ class TestEnvio(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_motivo_invalido_cpf_e_prefixo():
+    assert e.motivo_invalido({"empresa": "Fulano de Tal 01234567890", "celular": "41991234567"})
+    assert e.motivo_invalido({"empresa": "Escritorio de Advocacia Fulano", "celular": "41991234567"})
+    assert e.motivo_invalido({"empresa": "Eletro Santos", "celular": "41991234567"}) is None
