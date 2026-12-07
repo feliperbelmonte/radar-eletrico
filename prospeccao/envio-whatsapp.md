@@ -148,4 +148,4 @@
   - Nome curto (ex.: "Meic") casa por acaso dentro de outras palavras normalizadas: para o detector de envio use o trecho "a <nome> foi" normalizado.
   - Palavra do cabeçalho para conta comercial: evite termos genéricos (manutencao, instalacoes, eletrica…) — podem bater com o cabeçalho da conversa anterior.
   - `envio.py` deveria tirar da fila nome que termina com sequência longa de dígitos (CPF de MEI).
-
+- 2026-12-07 (agendada) — extensão do Chrome "não conectada" 2x (com 20 s de intervalo): notifiquei e encerrei antes de baixar dados.
