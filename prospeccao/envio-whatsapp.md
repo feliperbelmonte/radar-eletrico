@@ -149,3 +149,7 @@
   - Palavra do cabeçalho para conta comercial: evite termos genéricos (manutencao, instalacoes, eletrica…) — podem bater com o cabeçalho da conversa anterior.
   - `envio.py` deveria tirar da fila nome que termina com sequência longa de dígitos (CPF de MEI).
 - 2026-12-07 (agendada) — extensão do Chrome "não conectada" 2x (com 20 s de intervalo): notifiquei e encerrei antes de baixar dados.
+- 2026-12-07 (disparo manual, 09h26) — Chrome conectado; tudo na nuvem com clone do GitHub. DJEN de 04–06/12: 172 publicações, 4 escritórios casados (3 novos em `pericia_alvo`, entre eles Maciel & Neves Advogadas Associadas). O grupo de abas sumiu 2 vezes em ~5 min (uma vez com "Tabs cannot be edited right now — user may be dragging a tab": o Felipe estava mexendo nas abas). Na 3ª aba, a 1ª da fila (Maciel & Neves) abriu com o texto e logo caiu em "O WhatsApp está aberto em outra janela", que ficou assim por ~3 min: encerrei sem clicar, sem marcar e sem triagem. **0 enviadas.** Lições:
+  - Grupo de abas sumindo logo no início = o Felipe está usando o Chrome/WhatsApp: espere 30 s antes de recriar e, se a sessão cair em "outra janela", encerre cedo (ele pode pedir para continuar).
+  - Na próxima execução, confira o histórico da Maciel & Neves (send?phone sem text) antes de abrir com texto.
+  - Fila de hoje traz de novo na frente Ivan Rogerio (prefixo "Escritorio de Advocacia"), Schossler (conversa não abre) e MEIs com CPF no nome (Caique Renan…, Victor Hugo…, Marco Remonatto…): `envio.py` ainda não os tira — pular à mão.
