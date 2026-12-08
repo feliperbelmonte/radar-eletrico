@@ -164,3 +164,6 @@
   - **Antes de abrir o WhatsApp, consulte a coleção `status` com `quando` da última 1 h** (query `where quando >= agora-1h`): se houver contatado/pulada de minutos atrás, outra execução está enviando — não abra a aba; encerre e notifique.
   - Rascunhos aparecem na lista lateral como "Rascunho:" e o Felipe consegue enviar depois de outra janela.
   - `envio.py fila` agora tira da fila nome que termina com CPF (MEI) e nome que começa com "Escritorio de Advocacia".
+- 2026-12-08 (tarde, agendada 13h51) — Chrome conectado; a manhã tinha gravado o último status às 10h22 (nada na última 1 h), DJEN já em dia (até 07/12). **0 enviadas.** A 1ª da fila útil (Br-277 Terraplenagem) abriu com o texto às ~13h53 e logo a aba caiu em "O WhatsApp está aberto em outra janela", que ficou assim por >3 min: encerrei sem clicar, sem marcar e sem varredura. Pulei Schossler (conversa não abre, 5º dia — convém marcar "pulada" à mão) e Meic (já tem resposta de 04/12 — convém marcar contatado à mão). Lições:
+  - Um `browser_batch` com navigate + JS de espera de 36 s perdeu a conexão antes do resultado (mas a ação aconteceu): confira o estado da página antes de repetir.
+  - Na próxima execução, confira o histórico da Br-277 (send?phone sem text) antes de abrir com texto.
