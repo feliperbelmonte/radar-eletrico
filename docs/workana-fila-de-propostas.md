@@ -28,7 +28,7 @@ Lavanderia comercial Enel SP: pulada pelo Felipe (anúncio de agosto, sem propos
 ## Passo a passo
 
 1. **Diário ~9h (08h58)** — busca Workana (JSON `results-initials`, `country=BR`) e 99Freelas; filtra escopo home office; grava as novas. As da Workana entram com status `fila`, proposta redigida, `valorLiquidoAlvo`, `valorCliente` estimado, `prazo`, `prioridade` e `historico`.
-2. **Seg–sex ~10h (09h58)** — sincroniza o que o Felipe enviou (Meus projetos → status `proposta`, `enviadoEm`); se a semana já tem 2 enviadas, para. Revalida a fila (encerradas → `descartada`), reordena, testa o limite abrindo o formulário da prioridade 1. Limite livre → preenche até 2 propostas em abas do Chrome (valor ajustado pelo "Você vai receber", texto, prazo, aceite, habilidade) e avisa por push. Nunca clica em enviar nem resolve CAPTCHA.
+2. **Seg–sex ~10h (09h58)** — sincroniza o que o Felipe enviou (Meus projetos → status `proposta`, `enviadoEm`); se a semana já tem L enviadas (L = contatos semanais do plano: 5 no Beginner desde 14/12/2026; 2 na conta gratuita), para. Revalida a fila (encerradas/removidas → `descartada`), reordena, testa o limite abrindo o formulário da prioridade 1. Limite livre → preenche até L − enviadas − já preparadas hoje em abas do Chrome (valor ajustado pelo "Você vai receber", texto, prazo, aceite, habilidade) e avisa por push. Nunca clica em enviar nem resolve CAPTCHA.
 3. **Felipe** — confere as abas, faz o CAPTCHA e envia. Abas da Workana podem recarregar e perder o texto: nesse caso, pedir no chat para preencher de novo (o texto está no banco).
 
 ## Status da coleção `demandas`
@@ -36,3 +36,10 @@ Lavanderia comercial Enel SP: pulada pelo Felipe (anúncio de agosto, sem propos
 `nova` (99Freelas ou ainda sem proposta) · `fila` (proposta pronta aguardando limite) · `proposta` (enviada) · `ganha` · `descartada`. Campos de fila: `prioridade`, `valorLiquidoAlvo`, `valorCliente`, `valorLiquido`, `prazo`, `proposta`, `historico[]`, `enviadoEm`, `propostaPreparadaEm`.
 
 - 16/11/2026 (fim da tarde): horários ajustados a pedido do Felipe — busca diária ~9h e preparo das propostas ~10h.
+
+## 14/12/2026 — plano Beginner (5 contatos por semana)
+
+- Felipe assinou o plano Beginner da Workana por 3 meses (cobrança trimestral; R$ 23,12/mês): 5 contatos semanais, 2 projetos em andamento, 5 habilidades no perfil. Conferido em https://www.workana.com/plans ("Meu plano atual").
+- Pedido dele: "pode buscar novas propostas para envio". Nessa semana: 2 enviadas pela manhã (AutoCAD FV/Equatorial R$ 1.250; SPDA classe III R$ 1.970) e 3 preparadas no Chrome a seguir — diagrama unifilar de painel elétrico (nova, R$ 1.630 / ~R$ 1.304), revisão + ART de projeto elétrico residencial de 175 m² (nova, R$ 1.130 / ~R$ 904) e projeto elétrico de residência completa (fila, R$ 3.090 / ~R$ 2.609).
+- Fora por depender de software que não sabemos se ele tem: painel de inversores (pede arquivo nativo EPLAN Electric P8) e alterações em subestação (edição no Revit). Loteamento rural Celesc: anúncio removido (404) → descartada.
+- Tarefa `trig_01CxCGHuYv6wiZZouvL9fYeD` atualizada a pedido dele: limite semanal L = 5 (lê o plano atual em /plans; se voltar a Free, usa 2); vagas do dia = L − enviadas na semana − propostas da fila já preparadas hoje (não prepara duas vezes); notificação lista todas as preparadas e os contatos livres.

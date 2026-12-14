@@ -32,7 +32,7 @@ Para cada demanda nova, abrir a página dela e ler com `get_page_text` (só leit
 
 ## Fila de propostas da Workana (desde 16/11/2026)
 
-A conta gratuita da Workana permite 2 contatos por semana. As demandas da Workana que entram no escopo ficam com status `fila`, já com a proposta redigida (padrão FRB, skill `prospeccao-proposta`), e a tarefa "Workana — enviar propostas da fila" (seg–sex ~10h) prepara as 2 melhores no Chrome quando o limite renova; o Felipe faz o CAPTCHA e envia. Detalhes e histórico: `docs/workana-fila-de-propostas.md`.
+Desde 14/12/2026 o Felipe tem o plano Beginner da Workana: 5 contatos por semana (a conta gratuita dava 2). As demandas da Workana que entram no escopo ficam com status `fila`, já com a proposta redigida (padrão FRB, skill `prospeccao-proposta`), e a tarefa "Workana — enviar propostas da fila" (seg–sex ~10h) prepara as melhores no Chrome até completar os 5 contatos da semana; o Felipe faz o CAPTCHA e envia. Detalhes e histórico: `docs/workana-fila-de-propostas.md`.
 
 ## Como gravar no painel
 
@@ -55,3 +55,4 @@ Status que o Felipe usa no painel: `nova`, `proposta`, `ganha`, `descartada`.
 - 2026-11-05 — Workana e 99Freelas leem bem com `javascript_tool` no navegador embutido logado; WebFetch/WebSearch não alcançam as listagens. Evidência: teste de 05/11. [confirmada]
 - 2026-11-16 — A listagem da Workana vem num JSON embutido (`results-initials`) e pode ser lida por `fetch` + `JSON.parse` sem login nem espera; varredura de 15 termos trouxe 123 demandas únicas, das quais ~20 cabem no escopo home office. Evidência: varredura manual de 16/11. [confirmada]
 - 2026-11-16 — Workana exige CAPTCHA a cada proposta e tem limite semanal de contatos (2 na conta gratuita); o formulário fica em `/messages/bid/<slug>` (#Amount, #Hours, #BidContent, #BidDeliveryTime, input[name=acknowledged], habilidade obrigatória) e mostra "Você vai receber" já descontada a comissão. Abas paradas recarregam e perdem o texto. Evidência: envio de 16/11. [confirmada]
+- 2026-12-14 — Busca por `query=` com `country=BR` devolve poucos resultados relevantes; a listagem da categoria (`/jobs?language=pt&country=BR&category=engineering-manufacturing&page=N`, ~3 páginas) trouxe as demandas elétricas novas. Evidência: busca de 14/12. [hipótese]
