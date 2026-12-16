@@ -63,6 +63,7 @@ Motivo da divisão: o ambiente da Claude não alcança `pncp.gov.br` (403 no pro
 - Datas do PNCP vêm sem fuso: tratadas como horário de Brasília (UTC-3).
 
 ## Histórico
+- 2026-12-16: Felipe não usa mais o radar de licitações; `radar.yml` está desativado no GitHub (`docs/desativacao-radar-2026-12-16.md`). Prospecção (`leads.yml`) e Workana seguem ativas.
 - 2026-12-14: Workana no plano Beginner (5 contatos/semana); tarefa da fila passou a preparar até 5 por semana (`docs/workana-fila-de-propostas.md`).
 
 - 2026-11-10: "abrir conversas do dia" passou a rodar sozinha seg–sex 08h55 (Felipe só com o Claude aberto e dá Enter); triagem voltou para 17h41 (não colide com o envio). A triagem agora aplica direto no status (`triagem.py cnpjs` → ArtifactData get das versões → `gravar --versoes` gera `lote_status*.json`), sem depender de abrir o painel; o painel continua aplicando o que ficar pendente. Prompts novos das duas tarefas em `docs/prompt-abrir-conversas.md` e `docs/prompt-triagem.md` (aguardam o Felipe colar no app).
